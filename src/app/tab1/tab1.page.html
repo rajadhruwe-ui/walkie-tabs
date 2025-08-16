@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Walkie Talkie</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Room</ion-label>
+    <ion-input [(ngModel)]="roomId" placeholder="e.g., team-alpha"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="joinRoom()" [disabled]="joined">
+    {{ joined ? 'Joined' : 'Join Room' }}
+  </ion-button>
+
+  <div class="status">
+    <ion-chip color="primary" *ngIf="joined">In room: {{ roomId }}</ion-chip>
+    <ion-chip color="warning" *ngIf="isReceiving">Receiving…</ion-chip>
+    <ion-chip color="danger" *ngIf="isTransmitting">Transmitting…</ion-chip>
+  </div>
+
+  <div class="ptt-wrap">
+    <ion-button
+      size="large"
+      expand="block"
+      color="danger"
+      (mousedown)="startRec()"
+      (mouseup)="stopRec()"
+      (mouseleave)="stopRec()"
+      (touchstart)="startRec()"
+      (touchend)="stopRec()"
+      [disabled]="!joined">
+      Push-to-Talk
+    </ion-button>
+    <ion-text color="medium">
+      <p class="ptt-instruction">Press and hold to speak</p>
+    </ion-text>
+    <ion-tab-button tab="chat">
+  <ion-icon name="chatbubbles-outline"></ion-icon>
+  <ion-label>Chat</ion-label>
+</ion-tab-button>
+  </div>
+</ion-content>

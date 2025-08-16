@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Chat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngFor="let msg of messages">
+    <div *ngIf="msg.type === 'text'">
+      <b>{{ msg.user }}:</b> {{ msg.text }}
+    </div>
+    <div *ngIf="msg.type === 'audio'">
+      <audio [src]="msg.url" controls></audio>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-item>
+    <ion-input [(ngModel)]="newMessage" placeholder="Type a message"></ion-input>
+    <ion-button (click)="sendMessage()">Send</ion-button>
+  </ion-item>
+  <ion-item>
+    <ion-button (mousedown)="startRecording()" (mouseup)="stopRecording()">
+      Hold to Record
+    </ion-button>
+  </ion-item>
+</ion-footer>

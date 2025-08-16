@@ -1,0 +1,7 @@
+{
+  "name": "walkie-tabs",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
